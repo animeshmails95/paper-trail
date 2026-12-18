@@ -1,0 +1,220 @@
+/* =========================================================
+   Paper Trail — styles
+   Think of CSS as the "outfit" for the page: colours, fonts,
+   sizes and positions. Each block below dresses one thing.
+   ========================================================= */
+
+:root {
+  --wood: #5b4433;
+  --wood-dark: #3e2e22;
+  --paper: #f6f0e3;
+  --paper-edge: #e6dcc6;
+  --ink: #2a2622;
+  --kraft: #d9a86c;
+  --accent: #c8553d;
+  --green: #4f6b4a;
+  --hand: "Caveat", cursive;
+  --marker: "Permanent Marker", cursive;
+  --ui: "DM Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: var(--ui);
+  color: #f3eadb;
+  min-height: 100vh;
+  /* A wooden desk made only from gradients */
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 38px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 13px),
+    linear-gradient(180deg, var(--wood) 0%, var(--wood-dark) 100%);
+  background-attachment: fixed;
+}
+
+button { font: inherit; cursor: pointer; border: none; border-radius: 999px; }
+.primary {
+  background: var(--accent); color: #fff; padding: .85rem 1.5rem; font-weight: 600;
+  box-shadow: 0 4px 0 #8f3a28; transition: transform .1s, box-shadow .1s;
+}
+.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #8f3a28; }
+.primary:disabled { opacity: .6; cursor: wait; }
+.ghost {
+  background: rgba(255,255,255,.08); color: #f3eadb; padding: .6rem 1rem;
+  border: 1px solid rgba(255,255,255,.2);
+}
+.ghost:hover { background: rgba(255,255,255,.16); }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem; flex-wrap: wrap;
+}
+.brand { font-family: var(--marker); font-size: 1.6rem; display: flex; gap: .5rem; align-items: center; }
+.brand-mark { transform: rotate(-20deg); display: inline-block; color: var(--kraft); }
+.tagline { margin: 0; opacity: .8; flex: 1; min-width: 200px; }
+
+/* ---------- Maker panel (the upload form) ---------- */
+.maker {
+  max-width: 760px; margin: 2rem auto; padding: 2rem;
+  background: var(--paper); color: var(--ink); border-radius: 6px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  background-image: radial-gradient(rgba(0,0,0,.09) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+.drop {
+  border: 2.5px dashed #b9a889; border-radius: 10px; padding: 1.4rem 1rem;
+  text-align: center; display: flex; flex-direction: column; gap: .3rem; align-items: center;
+  cursor: pointer; background: rgba(255,255,255,.55); transition: background .15s, border-color .15s;
+  min-height: 190px;
+}
+.drop:hover, .drop.over { background: #fff; border-color: var(--accent); }
+.drop strong { font-family: var(--hand); font-size: 1.7rem; }
+.drop span { font-size: .85rem; opacity: .7; }
+.drop-icon { font-size: 2rem; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: .5rem; }
+.thumbs img { width: 52px; height: 52px; object-fit: cover; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.thumbs img:nth-child(odd) { transform: rotate(-4deg); }
+.thumbs img:nth-child(even) { transform: rotate(3deg); }
+
+.extra { grid-column: 1 / -1; display: flex; flex-direction: column; gap: .35rem; font-size: .9rem; }
+.extra input, .settings-card input {
+  font: inherit; padding: .7rem .9rem; border-radius: 8px; border: 1.5px solid #cdbf9f; background: #fff;
+}
+.actions { grid-column: 1 / -1; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+.maker .ghost { color: var(--ink); border-color: #cdbf9f; background: transparent; }
+.mode-note { grid-column: 1 / -1; text-align: center; margin: 0; font-size: .85rem; opacity: .75; }
+
+/* ---------- Loading ---------- */
+.loading { position: fixed; inset: 0; background: rgba(30,20,12,.6); display: grid; place-items: center; z-index: 50; }
+.loading[hidden] { display: none; }
+.loading-card { background: var(--paper); color: var(--ink); padding: 2rem 3rem; border-radius: 6px; text-align: center; font-family: var(--hand); font-size: 1.6rem; }
+.scissors { font-size: 2.5rem; animation: snip 0.6s ease-in-out infinite alternate; display: inline-block; }
+@keyframes snip { from { transform: rotate(-25deg); } to { transform: rotate(10deg) translateX(6px); } }
+
+/* ---------- Stage (where the journal sits) ---------- */
+.stage-tools { display: flex; gap: .6rem; align-items: center; justify-content: center; flex-wrap: wrap; padding: 0 1rem; }
+.hint { opacity: .7; font-size: .85rem; }
+.book-wrap { padding: 2rem 1rem 4rem; overflow-x: auto; }
+
+/* The open book: two pages side by side */
+.book {
+  --w: 520px; --h: 700px;
+  position: relative; display: flex; width: calc(var(--w) * 2 + 14px); height: var(--h);
+  margin: 0 auto; filter: drop-shadow(0 25px 30px rgba(0,0,0,.5));
+}
+.page {
+  position: relative; width: var(--w); height: 100%; overflow: hidden;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(0,0,0,.08) 1px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+.page.left  { border-radius: 10px 2px 2px 10px; box-shadow: inset -30px 0 40px -20px rgba(0,0,0,.25), -6px 4px 0 var(--paper-edge), -9px 7px 0 #d8ccb2; }
+.page.right { border-radius: 2px 10px 10px 2px; box-shadow: inset 30px 0 40px -20px rgba(0,0,0,.25), 6px 4px 0 var(--paper-edge), 9px 7px 0 #d8ccb2; }
+.spine { width: 14px; background: linear-gradient(90deg, #cfc3a8, #f2ead8 50%, #cfc3a8); }
+
+/* Little patterned washi strip along the bottom of each page, like the floral border in the reference */
+.page::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px;
+  background:
+    radial-gradient(circle at 10px 10px, #e7c46a 3px, transparent 4px) 0 0 / 28px 23px,
+    radial-gradient(circle at 20px 16px, #f2efe6 3px, transparent 4px) 0 0 / 28px 23px,
+    linear-gradient(var(--theme, var(--green)), var(--theme, var(--green)));
+  opacity: .92;
+}
+
+/* ---------- Things on the page ---------- */
+.item { position: absolute; cursor: grab; user-select: none; touch-action: none; transition: box-shadow .15s; }
+.item:active { cursor: grabbing; }
+.item.dragging { z-index: 40 !important; filter: drop-shadow(0 12px 12px rgba(0,0,0,.3)); }
+
+/* Polaroid photos */
+.polaroid { background: #fff; padding: 8px 8px 30px; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
+.polaroid img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.polaroid .cap {
+  position: absolute; left: 8px; right: 8px; bottom: 3px; font-family: var(--hand);
+  font-size: 1.15rem; color: var(--ink); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.polaroid.square { padding-bottom: 8px; }
+.polaroid.square .cap { display: none; }
+
+/* Washi tape: a see-through coloured strip */
+.tape {
+  position: absolute; width: 74px; height: 22px; top: -11px; left: 50%;
+  transform: translateX(-50%) rotate(-4deg); opacity: .78;
+  background: var(--tape, #e9d8a6);
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.35) 0 4px, transparent 4px 9px);
+  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
+}
+.tape.corner { width: 54px; top: -8px; left: -16px; transform: rotate(-40deg); }
+
+/* Handwritten notes written straight on the paper */
+.note {
+  font-family: var(--hand); color: var(--ink); font-size: 1.45rem; line-height: 1.05;
+  padding: 4px 6px; border-radius: 4px; outline: none;
+}
+.note:focus { background: rgba(255,255,255,.6); box-shadow: 0 0 0 2px var(--kraft); cursor: text; }
+.note.boxed { background: #fffdf6; border: 1.5px solid #2a2622; box-shadow: 3px 3px 0 rgba(0,0,0,.15); padding: 8px 10px; }
+
+/* Their real handwriting, cut out like a scrap of paper */
+.scrap { background: #fff; padding: 5px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.scrap img { display: block; width: 100%; height: auto; pointer-events: none; filter: contrast(1.1); }
+
+/* Big title */
+.title-month { font-family: var(--hand); font-size: 1.5rem; color: var(--ink); letter-spacing: 1px; text-transform: uppercase; }
+.title-main {
+  font-family: var(--marker); font-size: 3rem; color: var(--ink); line-height: 1;
+  text-transform: uppercase; background: #fff; padding: 4px 12px 2px; box-shadow: 0 2px 5px rgba(0,0,0,.2);
+}
+
+/* Torn kraft-paper label (like the "Oslo" one) */
+.label {
+  font-family: var(--marker); font-size: 1.6rem; color: #3a2a18; background: var(--kraft);
+  padding: 8px 20px 6px;
+  clip-path: polygon(0 8%, 6% 0, 14% 6%, 24% 1%, 35% 7%, 47% 0, 58% 6%, 70% 1%, 81% 7%, 92% 0, 100% 9%,
+                     97% 50%, 100% 92%, 90% 100%, 79% 94%, 66% 100%, 54% 93%, 42% 100%, 30% 94%, 18% 100%, 7% 94%, 0 100%, 3% 50%);
+  background-image: linear-gradient(90deg, rgba(0,0,0,.04), rgba(255,255,255,.08), rgba(0,0,0,.06));
+}
+
+/* Die-cut stickers: emoji with a thick white outline and soft shadow */
+.sticker {
+  font-size: 2.8rem; line-height: 1;
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+          drop-shadow(0 3px 3px rgba(0,0,0,.3));
+}
+
+/* A doodled line of the place name, in a speech-bubble style */
+.stamp {
+  font-family: var(--hand); font-size: 1.1rem; color: var(--accent); border: 2px solid var(--accent);
+  border-radius: 50%; padding: 14px 10px; text-align: center; line-height: 1; width: 92px; height: 92px;
+  display: grid; place-items: center; opacity: .85; font-weight: 700; text-transform: uppercase;
+}
+
+/* ---------- Settings dialog ---------- */
+dialog { border: none; border-radius: 10px; padding: 0; max-width: 460px; width: 92vw; }
+dialog::backdrop { background: rgba(20,12,6,.6); }
+.settings-card { background: var(--paper); color: var(--ink); padding: 1.6rem; display: flex; flex-direction: column; gap: .8rem; }
+.settings-card h2 { font-family: var(--hand); font-size: 2rem; margin: 0; }
+.settings-card label { display: flex; flex-direction: column; gap: .3rem; font-size: .9rem; }
+.settings-card .ghost { color: var(--ink); border-color: #cdbf9f; }
+.small { font-size: .8rem; opacity: .75; margin: 0; }
+
+/* ---------- Phones: shrink the book to fit ---------- */
+@media (max-width: 1120px) {
+  .book-wrap { overflow: hidden; }
+  .book { transform-origin: top center; }
+}
+@media (max-width: 700px) {
+  .maker { grid-template-columns: 1fr; margin: 1rem; }
+}
+
+/* ---------- Printing: only the book ---------- */
+@media print {
+  @page { size: landscape; margin: 0; }
+  body { background: #fff; }
+  .topbar, .stage-tools, .maker { display: none !important; }
+  .book-wrap { padding: 0; }
+  .book { filter: none; transform: none !important; }
+}

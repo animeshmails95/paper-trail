@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paper Trail · AI Scrapbook Journal</title>
+  <meta name="description" content="Upload your photos and handwritten notes. AI reads them and lays them out as a scrapbook journal spread." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Permanent+Marker&family=Patrick+Hand&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============ STEP 1: THE "MAKE A PAGE" PANEL ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">✂︎</span>
+      <span>Paper Trail</span>
+    </div>
+    <p class="tagline">Drop in your photos and handwriting. AI turns them into a journal spread.</p>
+    <button class="ghost" id="settingsBtn" type="button">⚙︎ AI key</button>
+  </header>
+
+  <main>
+    <section class="maker" id="maker">
+      <div class="drop" id="dropPhotos">
+        <input type="file" id="photoInput" accept="image/*" multiple hidden />
+        <div class="drop-icon">📷</div>
+        <strong>Photos</strong>
+        <span>Drag up to 6 here, or click to choose</span>
+        <div class="thumbs" id="photoThumbs"></div>
+      </div>
+
+      <div class="drop" id="dropNotes">
+        <input type="file" id="noteInput" accept="image/*" multiple hidden />
+        <div class="drop-icon">✍️</div>
+        <strong>Handwritten notes</strong>
+        <span>Photos of your notebook or sticky notes (optional)</span>
+        <div class="thumbs" id="noteThumbs"></div>
+      </div>
+
+      <label class="extra">
+        <span>Anything else to remember? (optional)</span>
+        <input type="text" id="extraText" placeholder="e.g. Oslo trip with Sam, September 2022" />
+      </label>
+
+      <div class="actions">
+        <button class="primary" id="makeBtn" type="button">✨ Make my journal page</button>
+        <button class="ghost" id="sampleBtn" type="button">See an example</button>
+      </div>
+      <p class="mode-note" id="modeNote"></p>
+    </section>
+
+    <!-- ============ STEP 2: THE JOURNAL ITSELF ============ -->
+    <section class="stage" id="stage" hidden>
+      <div class="stage-tools">
+        <button class="ghost" id="backBtn" type="button">← New page</button>
+        <span class="hint">Drag anything to move it. Double-click a photo or sticker to tilt it. Click a note to change the words.</span>
+        <button class="ghost" id="shuffleBtn" type="button">🔀 Shuffle layout</button>
+        <button class="ghost" id="printBtn" type="button">🖨 Print / save PDF</button>
+      </div>
+
+      <div class="book-wrap">
+        <div class="book" id="book">
+          <div class="page left" id="pageLeft"></div>
+          <div class="spine"></div>
+          <div class="page right" id="pageRight"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="loading" id="loading" hidden>
+      <div class="loading-card">
+        <div class="scissors">✂︎</div>
+        <p id="loadingText">Reading your photos…</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ AI KEY SETTINGS ============ -->
+  <dialog id="settings">
+    <form method="dialog" class="settings-card">
+      <h2>Use your own AI key</h2>
+      <p>
+        This site has no server, so it uses <em>your</em> Claude API key to read your pictures.
+        The key is saved only in this browser (never on GitHub, never sent anywhere except Anthropic).
+      </p>
+      <label>
+        <span>Claude API key</span>
+        <input type="password" id="keyInput" placeholder="sk-ant-…" autocomplete="off" />
+      </label>
+      <p class="small">
+        Get one at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a>.
+        No key? The site still works in demo mode with made-up captions.
+      </p>
+      <div class="actions">
+        <button class="ghost" value="clear" id="clearKey">Forget my key</button>
+        <button class="primary" value="save" id="saveKey">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
